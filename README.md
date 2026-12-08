@@ -72,3 +72,23 @@ fraction of clips with any emitted words and emitted words per minute for each
 condition. Do not use word error rate for empty references. These controls test
 whether the systems emit text without speech; they do not measure behavior on
 real silence in deployed settings.
+
+### Run the speech-free controls
+
+After installing the dependencies and fetching the pinned models above:
+
+```sh
+python speech_free.py inputs/tiny.en-* inputs/base.en-* > my-controls.json
+```
+
+The script uses five paired durations from two to six seconds. Each pair
+contains digital silence and seeded Gaussian noise at -30 dBFS RMS. It
+reuses the benchmark's CPU int8 decode settings with VAD disabled. It reports
+the fraction of clips with emitted words and the total words divided by
+total audio minutes. It records no audio or predicted text in the report.
+
+In an assistant-run check, Tiny.en emitted no words across all 10 controls.
+Base.en emitted words on four of five silence clips (12 words per minute)
+and all five noise clips (15 words per minute). See the [control report](speech-free-report.json).
+This is a controlled probe, not a claim about every kind of silence or
+about deployments with VAD enabled.
