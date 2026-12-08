@@ -67,6 +67,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshots", type=Path, nargs="+")
     parser.add_argument("--threads", type=int, default=2)
+    parser.add_argument("--vad", action="store_true",
+                        help="enable faster-whisper voice activity detection with default settings")
     args = parser.parse_args()
     if args.threads < 1 or not all((p / "model.bin").is_file() for p in args.snapshots):
         parser.error("provide one or more local snapshots and at least one thread")
@@ -79,10 +81,10 @@ def main():
         for snapshot in args.snapshots:
             model = WhisperModel(str(snapshot.resolve()), device="cpu", compute_type="int8",
                                  cpu_threads=args.threads)
-            measure(model, cases[0][3])
+            measure(model, cases[0][3], vad_filter=args.vad)
             rows = []
             for condition, seed, seconds, path in cases:
-                text, _ = measure(model, path)
+                text, _ = measure(model, path, vad_filter=args.vad)
                 rows.append({
                     "condition": condition,
                     "seed": seed,
@@ -105,7 +107,7 @@ def main():
         "threads": args.threads,
         "device": "cpu",
         "compute_type": "int8",
-        "vad_filter": False,
+        "vad_filter": args.vad,
         "beam_size": 1,
         "condition_on_previous_text": False,
         "language": "en",

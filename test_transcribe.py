@@ -24,6 +24,19 @@ class RunnerTests(unittest.TestCase):
 
         self.assertEqual(measure(Model(), "clip.wav", clock), ("hello", 123))
 
+    def test_measure_passes_vad_flag_and_preserves_off_default(self):
+        calls = []
+
+        class Model:
+            def transcribe(self, path, **kwargs):
+                calls.append(kwargs["vad_filter"])
+                return [], None
+
+        model = Model()
+        measure(model, "clip.wav")
+        measure(model, "clip.wav", vad_filter=True)
+        self.assertEqual(calls, [False, True])
+
     def test_loads_pairs_and_rejects_disagreeing_references(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)

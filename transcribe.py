@@ -46,10 +46,10 @@ def load_cases(manifest):
     return cases
 
 
-def measure(model, audio, clock=time.perf_counter):
+def measure(model, audio, clock=time.perf_counter, *, vad_filter=False):
     start = clock()
     segments, _ = model.transcribe(str(audio), language="en", beam_size=1,
-                                    vad_filter=False, condition_on_previous_text=False)
+                                    vad_filter=vad_filter, condition_on_previous_text=False)
     text = "".join(segment.text for segment in segments).strip()
     return text, round((clock() - start) * 1000)
 
