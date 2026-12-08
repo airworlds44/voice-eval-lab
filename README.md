@@ -107,3 +107,32 @@ with VAD on. Tiny.en stayed at 0 of 10. See the
 [VAD-on report](speech-free-vad-report.json). VAD can also remove quiet
 speech. This experiment did not measure how often it does so, and leaves
 the original benchmark defaults unchanged.
+
+### Check what VAD does to faint speech
+
+To complement the no-speech controls, compare Base.en with VAD on and
+off using the original clean utterances and copies attenuated by 15 dB
+and 30 dB:
+
+```sh
+python quiet_speech.py inputs/cases/manifest.csv inputs/base.en-* > my-quiet-speech.json
+```
+
+The script holds the waveform fixed within each VAD comparison and
+alternates which setting runs first across utterances. It reports
+micro-averaged word error rate and counts empty transcripts. An empty
+transcript on a speech clip counts as a deletion of every reference word.
+It uses one reader and digitally reduces gain without adding background
+noise. It does not estimate how often VAD cuts speech in real rooms.
+
+| Gain relative to original | VAD off WER | VAD on WER | Empty outputs |
+| --- | ---: | ---: | ---: |
+| 0 dB | 11.2% | 10.4% | 0 in either mode |
+| -15 dB | 12.0% | 12.8% | 0 in either mode |
+| -30 dB | 12.0% | 12.0% | 0 in either mode |
+
+The 60-decode [report](quiet-speech-report.json) records paired waveform
+hashes and per-clip edit counts, without audio or transcripts. VAD did
+not drop a whole utterance on this sample. At -30 dB the two settings
+had the same aggregate WER, which does not establish that every word
+or clip was handled identically.
