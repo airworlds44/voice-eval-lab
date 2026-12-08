@@ -92,3 +92,18 @@ Base.en emitted words on four of five silence clips (12 words per minute)
 and all five noise clips (15 words per minute). See the [control report](speech-free-report.json).
 This is a controlled probe, not a claim about every kind of silence or
 about deployments with VAD enabled.
+
+### Compare voice activity detection (VAD)
+
+Repeat the same controls with faster-whisper's default VAD:
+
+```sh
+python speech_free.py inputs/tiny.en-* inputs/base.en-* --vad > my-controls-vad.json
+```
+
+On the same ten WAVs, with matching audio and model hashes, Base.en
+went from emitting words on 9 of 10 controls with VAD off to 0 of 10
+with VAD on. Tiny.en stayed at 0 of 10. See the
+[VAD-on report](speech-free-vad-report.json). VAD can also remove quiet
+speech. This experiment did not measure how often it does so, and leaves
+the original benchmark defaults unchanged.
