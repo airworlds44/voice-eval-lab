@@ -1,0 +1,74 @@
+# Voice Eval Lab
+
+A reproducible CPU benchmark for speech recognition under controlled noise.
+It compares Whisper Tiny.en and Base.en on 10 paired LibriSpeech utterances:
+each utterance is transcribed in its original form and with additive noise.
+
+## What happened
+
+| Model | Quiet word error rate | Noise word error rate | Overall word error rate | Median latency, all clips |
+| --- | ---: | ---: | ---: | ---: |
+| Tiny.en | 9.6% | 21.6% | 15.6% | 413 ms |
+| Base.en | 11.2% | 14.4% | 12.8% | 698 ms |
+
+On this sample, Base made 9 fewer word edits on the noisy clips, but cost
+about 285 ms more per clip at the median, and Tiny was slightly more
+accurate on the quiet clips. These are exploratory results, not a model ranking:
+all ten utterances come from one speaker, noise is synthetic, and model runs
+were sequential rather than interleaved.
+
+## Reproduce
+
+Tested on Python 3.12, FFmpeg 7.1.5, and an AMD EPYC 9V74 Linux host.
+CPU only, two threads per run. Fetching pinned weights and data downloads
+about 225 MB. You need Bash, curl, and FFmpeg on your PATH.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.lock
+python -m unittest -v
+bash fetch_inputs.sh
+python prepare_pairs.py inputs/librispeech.parquet inputs/cases
+mkdir -p repro
+python transcribe.py inputs/cases/manifest.csv --snapshot inputs/tiny.en-* --output repro/tiny.en
+python transcribe.py inputs/cases/manifest.csv --snapshot inputs/base.en-* --output repro/base.en
+```
+
+The checked-in [Tiny report](tiny.en-report.json) and [Base report](base.en-report.json)
+contain model and WAV hashes, settings, library versions, and observed metrics. Latency measures submission of a WAV through complete
+transcript generation, including file decoding, excluding weights load and a
+single warm-up. Latency varies across hardware and runs. To check just the
+scorer without dependencies, run `python voice_eval.py fixture.csv`.
+The fixture is hand-written and separate from the model results.
+
+## Method and attribution
+
+The source is the [pinned Hugging Face LibriSpeech dummy subset](https://huggingface.co/datasets/hf-internal-testing/librispeech_asr_dummy/tree/5be91486e11a2d616f4ec5db8d3fd248585ac07a),
+derived from [LibriSpeech, CC BY 4.0](https://www.openslr.org/12).
+This repo contains no audio, transcripts, weights or dataset archive. The
+reproduction commands generate local predictions with reference text. Preparation selects the
+first 10 non-silent clips between two and eight seconds in sorted clip-ID order,
+decodes mono PCM at 16 kHz, and creates an additive, deterministic 10 dB SNR
+Gaussian-noise counterpart. The paired signals receive the same gain when
+peak limiting is needed. No evaluation thresholds were tuned on these clips.
+
+The models are [Systran faster-whisper](https://github.com/SYSTRAN/faster-whisper)
+conversions. Both use CPU int8, English, greedy decoding, no VAD and no
+previous-text conditioning. Word error rate is micro-averaged edit distance
+after Unicode normalization, case-folding and punctuation removal except
+internal apostrophes. This tokenizer is intended for English.
+
+OpenAI's assistant implemented, ran and documented this starter benchmark
+with the repository owner's direction. The results above are from the
+assistant-run benchmark, not an independent replication by the owner.
+
+## A replication to try
+
+Run both models on five matched pairs: a silent WAV and a synthetic noise-only
+WAV at the same duration, for each of five fixed seeds. Keep decode settings the
+same as the benchmark and record the seed, duration and noise level. Count the
+fraction of clips with any emitted words and emitted words per minute for each
+condition. Do not use word error rate for empty references. These controls test
+whether the systems emit text without speech; they do not measure behavior on
+real silence in deployed settings.

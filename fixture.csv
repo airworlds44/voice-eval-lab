@@ -1,0 +1,5 @@
+case_id,condition,reference,prediction,latency_ms
+a-quiet,quiet,turn on the lights,turn on the lights,100
+a-noise,noise,turn on the lights,turn on lights,160
+b-noise,noise,hello world,hello,240
+

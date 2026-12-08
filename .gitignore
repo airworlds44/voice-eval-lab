@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+inputs/
+repro/
+*.wav
+*.parquet
+*.bin
+.env

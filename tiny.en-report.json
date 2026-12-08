@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "audio_sha256": {
+      "1272-128104-0000:noise": "33cea1898b49427c2f201cc7a2fc421d4d553e6a13db6f802710df2ee3b8e767",
+      "1272-128104-0000:quiet": "799f78ed4beb4de7ceae3a809262d4ce242394342ccd1d58cef7d49dbc2def46",
+      "1272-128104-0001:noise": "00c9b4d6c7bf1e580575951b485b0401385b72273f53503cd6169a6a72bc6b27",
+      "1272-128104-0001:quiet": "473b1bb573e8f7cdcd639c6e318036236190107b66bfe6892286121a92d464c1",
+      "1272-128104-0006:noise": "f3f8759bf2241acc1459c1e517cd771385f2b1428110d9d34a74ef6d29eaaae9",
+      "1272-128104-0006:quiet": "acbc588a1ba63290a48aeb9b37c815475627ba58a815ff095042fa61729fe3a0",
+      "1272-128104-0008:noise": "affe644c603459a308b267274da29dafc8713ec1e600ce896105105fa1baa976",
+      "1272-128104-0008:quiet": "9514dcfa2f52cd7540c686c555213ca539b7ec8913b93913d14bfed151bdb72e",
+      "1272-128104-0010:noise": "e9480d62f05e4a7e631ebb498cae35a6be4654d257e70a86d5597dcead144cc4",
+      "1272-128104-0010:quiet": "f656fbff06c64a890bda6e03f259257ad62d37f4804d2d3b46801d8ec8a0ee8d",
+      "1272-128104-0012:noise": "d23263e76ca1f7ee4c75d84413239e4b4014eb535d294239bcad11eb28c9470f",
+      "1272-128104-0012:quiet": "a89a64858c6f8d899dc6661d59a126cfe32b0cc2dadb7a1e9f4f6090a95e39cc",
+      "1272-128104-0013:noise": "b6249d03c091d557a6302e681c2349632b8a63f743460bbda522acc1c2e6e191",
+      "1272-128104-0013:quiet": "61713e92f641a903dbe93f2db0f8a10710b9b441d0d3ea7164cad0ee3e00f405",
+      "1272-128104-0014:noise": "5e6d6f63dc490599ba2a6adb5d97bc1e987096dedf3a4ca7172b2bd93c5cdd0a",
+      "1272-128104-0014:quiet": "b664cff5f3c9da7e2f3e37b3e0c1940aaf2db490fb68402f7e8afed8d75cceb1",
+      "1272-135031-0003:noise": "1f0e0375361b0b3c2867e176e985afd68e780682aaeb1e7f5eda520faf9e6314",
+      "1272-135031-0003:quiet": "97d4e34f22051bbb0d356a9edfb520c7ea97680a711d27f1588097fe01882fd0",
+      "1272-135031-0004:noise": "93db82a2b25e7abe650839d3fa2caea38c613eddd5537002ca8f687ad540be9f",
+      "1272-135031-0004:quiet": "f178932ba2b1c850182b15ee8a74132edb9ffa30112682d7b38c55e194045f7d"
+    },
+    "latency_boundary": "WAV path submission through fully consuming segments; excludes model load and warm-up.",
+    "model_sha256": "1a5afae06a4db91c975c9a9d78be5cc110ee4ea022ad57d55492e4550e936b2a",
+    "package_versions": {
+      "av": "16.0.1",
+      "ctranslate2": "4.9.2",
+      "faster-whisper": "1.2.1",
+      "numpy": "2.5.5"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": "",
+    "python": "3.12.16",
+    "settings": {
+      "beam_size": 1,
+      "compute_type": "int8",
+      "condition_on_previous_text": false,
+      "device": "cpu",
+      "language": "en",
+      "vad_filter": false
+    },
+    "snapshot": "tiny.en-0d3d19a32d3338f10357c0889762bd8d64bbdeba",
+    "threads": 2
+  },
+  "metrics": {
+    "conditions": {
+      "noise": {
+        "cases": 10,
+        "median_latency_ms": 432.0,
+        "p95_latency_ms": 543.25,
+        "reference_words": 125,
+        "word_edits": 27,
+        "word_error_rate": 0.216
+      },
+      "quiet": {
+        "cases": 10,
+        "median_latency_ms": 404.0,
+        "p95_latency_ms": 547.4,
+        "reference_words": 125,
+        "word_edits": 12,
+        "word_error_rate": 0.096
+      }
+    },
+    "overall": {
+      "cases": 20,
+      "median_latency_ms": 413.0,
+      "p95_latency_ms": 560.4,
+      "reference_words": 250,
+      "word_edits": 39,
+      "word_error_rate": 0.156
+    }
+  }
+}
