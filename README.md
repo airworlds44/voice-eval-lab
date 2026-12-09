@@ -63,6 +63,36 @@ OpenAI's assistant implemented, ran and documented this starter benchmark
 with the repository owner's direction. The results above are from the
 assistant-run benchmark, not an independent replication by the owner.
 
+## Does the noisy result hold across more readers?
+
+The original 10 clips came from one reader. This second run uses the first
+2-to-8-second utterance by clip ID from each of the 40 readers in
+[LibriSpeech test-clean](https://www.openslr.org/12/). It uses both pinned
+models, the same settings, and matched quiet and 10 dB SNR noisy versions of
+each clip. It alternates which model runs first and makes no latency claim.
+
+| Condition | Tiny.en WER | Base.en WER | Base advantage |
+| --- | ---: | ---: | ---: |
+| Quiet | 5.91% | 5.70% | 0.21 percentage points |
+| 10 dB SNR | 11.18% | 10.34% | 0.84 percentage points |
+
+In the 160-decode run, Base made 49 edits to Tiny's 53 on the noisy clips
+(474 reference words in each condition). The noisy gap was smaller than
+the original pilot's 7.2 points. Base made fewer noisy edits for 11 readers,
+tied for 20, and made more for 9. Dropping any one reader left the noisy
+advantage between 0.22 and 1.50 points.
+
+The [report](speaker-eval-report.json) includes per-clip edit counts and WAV hashes, but no audio or
+transcripts. The leave-one-reader-out range shows how much the noisy WER
+difference changes when any one reader is removed. It is a sensitivity check,
+not a confidence interval. This still tests read English and synthetic noise,
+not conversational speech or real rooms.
+
+```sh
+curl -fL https://openslr.trmal.net/resources/12/test-clean.tar.gz -o inputs/test-clean.tar.gz
+python speaker_eval.py inputs/test-clean.tar.gz inputs/tiny.en-* inputs/base.en-* --output my-speaker-eval.json
+```
+
 ## A replication to try
 
 Run both models on five matched pairs: a silent WAV and a synthetic noise-only

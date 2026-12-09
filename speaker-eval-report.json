@@ -1,0 +1,663 @@
+{
+  "archive": "OpenSLR 12 LibriSpeech test-clean",
+  "archive_sha256": "39fde525e59672dc6d1551919b1478f724438a95aa55f874b576be21967e6c23",
+  "decode_count": 160,
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "metrics": {
+    "noise": {
+      "base_advantage": 0.008438818565400843,
+      "base_advantage_without_one_reader": [
+        0.0021551724137931034,
+        0.014989293361884369
+      ],
+      "base_wer": 0.10337552742616034,
+      "base_word_edits": 49,
+      "reference_words": 474,
+      "tiny_wer": 0.11181434599156118,
+      "tiny_word_edits": 53
+    },
+    "quiet": {
+      "base_advantage": 0.002109704641350211,
+      "base_advantage_without_one_reader": [
+        -0.004310344827586207,
+        0.006593406593406593
+      ],
+      "base_wer": 0.056962025316455694,
+      "base_word_edits": 27,
+      "reference_words": 474,
+      "tiny_wer": 0.05907172995780591,
+      "tiny_word_edits": 28
+    }
+  },
+  "package_versions": {
+    "av": "16.0.1",
+    "ctranslate2": "4.9.2",
+    "faster-whisper": "1.2.1",
+    "numpy": "2.5.5"
+  },
+  "readers": 40,
+  "results": [
+    {
+      "clip_id": "1089-134686-0001",
+      "noise": {
+        "base_edits": 3,
+        "tiny_edits": 1,
+        "wav_sha256": "94386d356b56de8d86052d9ffed9d8416ae4daef147f6ddd4801a4d1c49479e1"
+      },
+      "quiet": {
+        "base_edits": 3,
+        "tiny_edits": 1,
+        "wav_sha256": "6b0b24796a1017a65007d392b9f8d6e64e030cdafbf82d8ffa4235fe4b371443"
+      },
+      "reference_words": 8,
+      "speaker_id": "1089"
+    },
+    {
+      "clip_id": "1188-133604-0006",
+      "noise": {
+        "base_edits": 0,
+        "tiny_edits": 1,
+        "wav_sha256": "c23552324860c226bd4a82835d1f889f6f5370d29bc75b35b042a99674ed987d"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 1,
+        "wav_sha256": "5adecaafbbcbf2bcb0184836f25fa84b921494e1ba33ef092ab3ec0fc3b06d78"
+      },
+      "reference_words": 8,
+      "speaker_id": "1188"
+    },
+    {
+      "clip_id": "121-121726-0001",
+      "noise": {
+        "base_edits": 3,
+        "tiny_edits": 3,
+        "wav_sha256": "8ae9e1290c54022c65a42514b68dcc792332de5dbcd35281cb1ffa5c5e0ac363"
+      },
+      "quiet": {
+        "base_edits": 1,
+        "tiny_edits": 3,
+        "wav_sha256": "b1657235d4fbcfb2d8468b738e3c77b8bf171dc90ad6c1ca7cd7f57fb994059b"
+      },
+      "reference_words": 8,
+      "speaker_id": "121"
+    },
+    {
+      "clip_id": "1221-135766-0002",
+      "noise": {
+        "base_edits": 0,
+        "tiny_edits": 1,
+        "wav_sha256": "1f2328a250dfd7e544720b48c1338dfd1fbdbc50857e60f426ec324c3e7a2927"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 1,
+        "wav_sha256": "65b222837919ccbb924a4e1077413ea7cc6af3e68b663b012a9539d5c05850f0"
+      },
+      "reference_words": 11,
+      "speaker_id": "1221"
+    },
+    {
+      "clip_id": "1284-1180-0001",
+      "noise": {
+        "base_edits": 2,
+        "tiny_edits": 3,
+        "wav_sha256": "c4b8ac0cc1dbad8e97bcfab2dccb899f6c90685a56d31bed09060129ba0209ae"
+      },
+      "quiet": {
+        "base_edits": 1,
+        "tiny_edits": 2,
+        "wav_sha256": "7d6d027a1d7f75e8704ee7d3ffc9a7c18f37d4c26049f00794d042551c7fa2e0"
+      },
+      "reference_words": 26,
+      "speaker_id": "1284"
+    },
+    {
+      "clip_id": "1320-122612-0002",
+      "noise": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "40cd7a905cf05ff8ae8324f08bc28f30c264e99476cfa0881458ce35311340f5"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "096812d54a8d3c4c5723a98bae12c783e087c98a407bc8094dcf2be1eb0cc3ad"
+      },
+      "reference_words": 18,
+      "speaker_id": "1320"
+    },
+    {
+      "clip_id": "1580-141083-0002",
+      "noise": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "2def7a9175332f099389473f7c4b6f0b556e6a2c29e417ee9855c95a20e74e81"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "a6298ab39be369ada243ce559cb4c7a605b86dd8f0b1bbb8dc602d912b7c6ab0"
+      },
+      "reference_words": 18,
+      "speaker_id": "1580"
+    },
+    {
+      "clip_id": "1995-1826-0002",
+      "noise": {
+        "base_edits": 0,
+        "tiny_edits": 1,
+        "wav_sha256": "1fefb43fbf952dc932d40bd517bda6439631d8c0e46ab5ccd1f7ae0ea0a5ccb8"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "7b0ea3927d6e0a471c4bf3325f9d4e25a1c3437726941406de1bd14b35d8127c"
+      },
+      "reference_words": 12,
+      "speaker_id": "1995"
+    },
+    {
+      "clip_id": "2094-142345-0004",
+      "noise": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "78d87a0c6ad5c3e5993801c0ede12dd35b8e7b749cc511d3abcd747c3ea1b2ea"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "aa840c39e714d66f5e0b12ecdedb0f0ab18ceeb8cc82e880e8319c3bcd41093e"
+      },
+      "reference_words": 7,
+      "speaker_id": "2094"
+    },
+    {
+      "clip_id": "2300-131720-0000",
+      "noise": {
+        "base_edits": 1,
+        "tiny_edits": 0,
+        "wav_sha256": "c18b84bd6d52f4e483b64280b98062119be78bdea3183428c5d1542f6e9a062d"
+      },
+      "quiet": {
+        "base_edits": 1,
+        "tiny_edits": 0,
+        "wav_sha256": "3d0982c92b827a8dd3bb1d1af8a3d77a4869f45d30e3158080c8fc34dd04857c"
+      },
+      "reference_words": 13,
+      "speaker_id": "2300"
+    },
+    {
+      "clip_id": "237-126133-0003",
+      "noise": {
+        "base_edits": 1,
+        "tiny_edits": 3,
+        "wav_sha256": "6cda2f5154404a8ca5e1838544340147de487fa29b7b29233a649fdd0d7ac022"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "9f1460a4053fae4ae7182d79f1451fdc1581eb55031193b8a58dff05d1537592"
+      },
+      "reference_words": 24,
+      "speaker_id": "237"
+    },
+    {
+      "clip_id": "260-123286-0000",
+      "noise": {
+        "base_edits": 3,
+        "tiny_edits": 5,
+        "wav_sha256": "9504a7ac619e7b46ee69968c23cb4bef138fdc05b47432e4fdd7551c9debfd08"
+      },
+      "quiet": {
+        "base_edits": 1,
+        "tiny_edits": 1,
+        "wav_sha256": "be2a972d7d4a6b5c0e5805b2f5cab8182cff9a0878b172b38c684830775b36e5"
+      },
+      "reference_words": 12,
+      "speaker_id": "260"
+    },
+    {
+      "clip_id": "2830-3979-0000",
+      "noise": {
+        "base_edits": 1,
+        "tiny_edits": 1,
+        "wav_sha256": "d863304bc30a6620f32e311b38fedbde481d45eb8ebd882322e23fd80d30cee4"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "3da4db750a8f47783f6d5a9d5951ec8642bb9d0692305b62b9db02d75467ddcf"
+      },
+      "reference_words": 21,
+      "speaker_id": "2830"
+    },
+    {
+      "clip_id": "2961-960-0007",
+      "noise": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "7702fcf535732395df0cfb7b5b57fc95a512209166f082e5b5f9635cbdc857a6"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "852fcb3df9db2ae2d7adc25528fb6c2cf9033380ef73b31707b6d405ef5cf4f3"
+      },
+      "reference_words": 19,
+      "speaker_id": "2961"
+    },
+    {
+      "clip_id": "3570-5694-0001",
+      "noise": {
+        "base_edits": 2,
+        "tiny_edits": 1,
+        "wav_sha256": "1d53fb59e84220f74d6dc8b319fdbbe31d989f5b928527b2f4e6f292470c8d00"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "7de6d535e2a7fab20fe7d8d29283ebfddafd3bc9bc05a4f79f67ce48df15719a"
+      },
+      "reference_words": 17,
+      "speaker_id": "3570"
+    },
+    {
+      "clip_id": "3575-170457-0001",
+      "noise": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "f06121fedcd9c640caa3319248bd7927965b4f8f9fa3c2bf84863d9e0ad26d45"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "e71050b11ab188968ddd00ae1a0569ff3b80729b5f6f48324281e7bd2d18b0fb"
+      },
+      "reference_words": 9,
+      "speaker_id": "3575"
+    },
+    {
+      "clip_id": "3729-6852-0010",
+      "noise": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "29456074f6758a05a9a2db059439eb696cbaea2529f175168a6d9cc6856eab5b"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "7ad1f7666042f1b7fd7e5f54bcaf2b5d4115f50d522627c699006270b9379bd1"
+      },
+      "reference_words": 5,
+      "speaker_id": "3729"
+    },
+    {
+      "clip_id": "4077-13751-0010",
+      "noise": {
+        "base_edits": 2,
+        "tiny_edits": 1,
+        "wav_sha256": "470d88316aad3943dce0c24b7c11ed88e4b98c772c67fb56139f9be5358161e4"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "0b4a1ed583156451cfd59e19d0793df4d2efccc3b86f7e25fe8d2a8845ee87ba"
+      },
+      "reference_words": 19,
+      "speaker_id": "4077"
+    },
+    {
+      "clip_id": "4446-2271-0000",
+      "noise": {
+        "base_edits": 4,
+        "tiny_edits": 4,
+        "wav_sha256": "dd8a36f051a68dca213289e3bad5125bd8f7b1e40b7d389aa7421fc52fa178d4"
+      },
+      "quiet": {
+        "base_edits": 2,
+        "tiny_edits": 2,
+        "wav_sha256": "49aaa700017a0d06640bff0461b38d4c7e90933b3ce47c25fd11aff085d4b88b"
+      },
+      "reference_words": 8,
+      "speaker_id": "4446"
+    },
+    {
+      "clip_id": "4507-16021-0000",
+      "noise": {
+        "base_edits": 1,
+        "tiny_edits": 1,
+        "wav_sha256": "69d4364737d2b7d81ec3fa1de71f96c32a6e2850c5997fd5d62265bcc92b43d9"
+      },
+      "quiet": {
+        "base_edits": 1,
+        "tiny_edits": 1,
+        "wav_sha256": "e0778288261ee7f4c16fb87ac0fcd1bd62a00ec60d42b884ca88ae1ed09adf0e"
+      },
+      "reference_words": 3,
+      "speaker_id": "4507"
+    },
+    {
+      "clip_id": "4970-29093-0000",
+      "noise": {
+        "base_edits": 1,
+        "tiny_edits": 1,
+        "wav_sha256": "99c21e3603f25ecdf67e5b63d0dd1169f6c6311fa67e392de6fb7ff0db720272"
+      },
+      "quiet": {
+        "base_edits": 1,
+        "tiny_edits": 1,
+        "wav_sha256": "b40f0d10b5e7cddf0ae0c55c0fc51c94ae31b816646e4249def3d91472ee46b1"
+      },
+      "reference_words": 9,
+      "speaker_id": "4970"
+    },
+    {
+      "clip_id": "4992-23283-0000",
+      "noise": {
+        "base_edits": 2,
+        "tiny_edits": 1,
+        "wav_sha256": "bbcc4a1eb8549721c578027ceb2c6ff376ad7906404dff5242d52e180b635d3d"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "6f2ea6d15b03140919686bf69b459b45c0e3a5b779c6cae9d3ab1efaa4a3b8c2"
+      },
+      "reference_words": 18,
+      "speaker_id": "4992"
+    },
+    {
+      "clip_id": "5105-28233-0000",
+      "noise": {
+        "base_edits": 3,
+        "tiny_edits": 3,
+        "wav_sha256": "88679318bfb59146725380cd2e0d9b84b123403cc236a06b5b64630549f29f76"
+      },
+      "quiet": {
+        "base_edits": 3,
+        "tiny_edits": 3,
+        "wav_sha256": "9c9258b7de7b9401180ce37c81d3d7a64878882f830d7ad341c91f6d6b08c1fb"
+      },
+      "reference_words": 10,
+      "speaker_id": "5105"
+    },
+    {
+      "clip_id": "5142-33396-0000",
+      "noise": {
+        "base_edits": 1,
+        "tiny_edits": 1,
+        "wav_sha256": "5f7505b9ffb9f49ba6b7ab9da10b5a5af860a8eb9ef622a9f916d341f1e13f9c"
+      },
+      "quiet": {
+        "base_edits": 1,
+        "tiny_edits": 0,
+        "wav_sha256": "b878b5ed2d2a0484f204347a18b7f772901b7cf5936aecaa4dcf6d15ae5d0053"
+      },
+      "reference_words": 5,
+      "speaker_id": "5142"
+    },
+    {
+      "clip_id": "5639-40744-0005",
+      "noise": {
+        "base_edits": 2,
+        "tiny_edits": 2,
+        "wav_sha256": "810e5bebdf88ad2aa3786a37a7ca79de39fc04e4ae9f26bb88e2731b00920e11"
+      },
+      "quiet": {
+        "base_edits": 2,
+        "tiny_edits": 2,
+        "wav_sha256": "461a6b1972d4d7591a698128351463a37744f930cd0089a426dbd0b1790f8514"
+      },
+      "reference_words": 16,
+      "speaker_id": "5639"
+    },
+    {
+      "clip_id": "5683-32865-0000",
+      "noise": {
+        "base_edits": 1,
+        "tiny_edits": 0,
+        "wav_sha256": "627669adc95f6b00f0166f0e3faa6fdb55839867b02677c066e60917b99f2d80"
+      },
+      "quiet": {
+        "base_edits": 1,
+        "tiny_edits": 0,
+        "wav_sha256": "6579c1211d0fb48fd6058a88019e546ebe974f3937e3c0b26377f5c939e1f726"
+      },
+      "reference_words": 4,
+      "speaker_id": "5683"
+    },
+    {
+      "clip_id": "61-70968-0000",
+      "noise": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "8679ee40266b14cff0a85a578dd6525bd26f47f4f64c33e0d296a1df8d5d2561"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "3f53c11bcec66e60659c3e53015f4f914d79b04eba0770347e644a4776fbe633"
+      },
+      "reference_words": 17,
+      "speaker_id": "61"
+    },
+    {
+      "clip_id": "672-122797-0000",
+      "noise": {
+        "base_edits": 0,
+        "tiny_edits": 3,
+        "wav_sha256": "c6a39912ef47b4bd48365e6f38094954976d83e0f1193e24c959c5dc993b81a7"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 3,
+        "wav_sha256": "13217b5f4f306367cb5a0d9917400ce4dc0f816ff6b75b9046436f4f987b10fe"
+      },
+      "reference_words": 10,
+      "speaker_id": "672"
+    },
+    {
+      "clip_id": "6829-68769-0002",
+      "noise": {
+        "base_edits": 1,
+        "tiny_edits": 2,
+        "wav_sha256": "b245288601e556cadccdda8182f32e652a60bfddddbe14a37b712a1ea2f14238"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 1,
+        "wav_sha256": "03e04c68ba62011e3234664126015d19199a05164ac50c805a49f886bf55b6f7"
+      },
+      "reference_words": 11,
+      "speaker_id": "6829"
+    },
+    {
+      "clip_id": "6930-75918-0000",
+      "noise": {
+        "base_edits": 3,
+        "tiny_edits": 3,
+        "wav_sha256": "ac7796c7eb3e7f1c5450ec71fee2f7cde3969514e598f4228c623a7d02617924"
+      },
+      "quiet": {
+        "base_edits": 1,
+        "tiny_edits": 0,
+        "wav_sha256": "103c3f15eb3715ebc6243d142244128a3ac39b6bfae315baa6b8dc4a8be14aa8"
+      },
+      "reference_words": 8,
+      "speaker_id": "6930"
+    },
+    {
+      "clip_id": "7021-79730-0000",
+      "noise": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "29f130ac4f8e9446eb0260b67fb19d85d1d559eb8ca7bfeebf7082838ea95277"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "0059eb6ef400ceb53b36063a7c12e1d3c17a034fb200744fb791a92c49e920f5"
+      },
+      "reference_words": 5,
+      "speaker_id": "7021"
+    },
+    {
+      "clip_id": "7127-75946-0001",
+      "noise": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "c5d5bd1b25228a6ec6b21a4333961f231e6cf099d2d72554a9d885e1a4b2dfdc"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "64861aeca17db745c0a67dd23b476c215a58dd4f17bbe9e2b245a5624a9d77b8"
+      },
+      "reference_words": 3,
+      "speaker_id": "7127"
+    },
+    {
+      "clip_id": "7176-88083-0000",
+      "noise": {
+        "base_edits": 1,
+        "tiny_edits": 0,
+        "wav_sha256": "cbf0f654ea7f93743e06976779a45364c88ba880e92d567a41aa1ff3e4877a17"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "eb6831413282d3c2c4f50ae84833715e4cfc26032fd81ebd00688191958ae66a"
+      },
+      "reference_words": 15,
+      "speaker_id": "7176"
+    },
+    {
+      "clip_id": "7729-102255-0000",
+      "noise": {
+        "base_edits": 5,
+        "tiny_edits": 2,
+        "wav_sha256": "673dbdfd821a1b5a716fd167b1ad0366b69a08b168b359af1e623bebb3a2629d"
+      },
+      "quiet": {
+        "base_edits": 2,
+        "tiny_edits": 2,
+        "wav_sha256": "c65258289d72485624a5ea06b0defd2c4012e672ed83198a327c3f5fc6a1f42b"
+      },
+      "reference_words": 7,
+      "speaker_id": "7729"
+    },
+    {
+      "clip_id": "8224-274381-0011",
+      "noise": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "dec530f43754afb5737bdb0d4ec82843564b739fe76489672fa3ee889a5f6c98"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "fadfd320260419b1832e66feabd2eb85940f4f379675697acf1610b7579e4217"
+      },
+      "reference_words": 11,
+      "speaker_id": "8224"
+    },
+    {
+      "clip_id": "8230-279154-0003",
+      "noise": {
+        "base_edits": 0,
+        "tiny_edits": 1,
+        "wav_sha256": "62f2ab5cb1556ed2e2b71698f0a182c5d2ce01218966f301d1abda144f07cd02"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "e40e72bf4ed32eee03a37b43cf2e3f3476150b4e9345da908f6924ebafa13b32"
+      },
+      "reference_words": 8,
+      "speaker_id": "8230"
+    },
+    {
+      "clip_id": "8455-210777-0002",
+      "noise": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "901689425f7998f2b3b3fde41aeaec155c7cd19dda182db4ba4c3999d449d417"
+      },
+      "quiet": {
+        "base_edits": 2,
+        "tiny_edits": 0,
+        "wav_sha256": "970b0a571cf92773baabc9749f610e8d5f2da3c8913ac0f73774b1a921798513"
+      },
+      "reference_words": 19,
+      "speaker_id": "8455"
+    },
+    {
+      "clip_id": "8463-287645-0000",
+      "noise": {
+        "base_edits": 1,
+        "tiny_edits": 0,
+        "wav_sha256": "66c7ab2d93bbdefd937f1e8291ce39848997e298c4c488c6cc56fe60a6db7e4d"
+      },
+      "quiet": {
+        "base_edits": 0,
+        "tiny_edits": 0,
+        "wav_sha256": "20d3a722fecc2090ba5bc90fdfe7e4f3863b3695247b5ffc25f047a7e25d077d"
+      },
+      "reference_words": 14,
+      "speaker_id": "8463"
+    },
+    {
+      "clip_id": "8555-284447-0003",
+      "noise": {
+        "base_edits": 3,
+        "tiny_edits": 4,
+        "wav_sha256": "fbe351700c4b7e3251925b024b03ea95ba1cbb13f0a5fd72e79736a2ed99e723"
+      },
+      "quiet": {
+        "base_edits": 2,
+        "tiny_edits": 2,
+        "wav_sha256": "41831ff06dc78e453c680df33d980c2b44e44baf5ce119333ed9831605c679a2"
+      },
+      "reference_words": 12,
+      "speaker_id": "8555"
+    },
+    {
+      "clip_id": "908-157963-0001",
+      "noise": {
+        "base_edits": 2,
+        "tiny_edits": 4,
+        "wav_sha256": "17648e121e63509dcf3bdbd95330280dc04b39deb8424b0109767773bae0d3fd"
+      },
+      "quiet": {
+        "base_edits": 2,
+        "tiny_edits": 2,
+        "wav_sha256": "aa948d978cb4ff52def6d7dadaff96a57d94aebef10a31d549edfedc64507e93"
+      },
+      "reference_words": 6,
+      "speaker_id": "908"
+    }
+  ],
+  "settings": {
+    "beam_size": 1,
+    "compute_type": "int8",
+    "condition_on_previous_text": false,
+    "device": "cpu",
+    "language": "en",
+    "noise": "seeded additive Gaussian",
+    "seed": 20261208,
+    "snr_db": 10,
+    "threads": 2,
+    "vad_filter": false
+  },
+  "snapshots": {
+    "base": {
+      "name": "base.en-3d3d5dee26484f91867d81cb899cfcf72b96be6c",
+      "sha256": "2a166925539a16005f14ff328359f9b9adb9dc4fb631bb3b227526862e93e2ef"
+    },
+    "tiny": {
+      "name": "tiny.en-0d3d19a32d3338f10357c0889762bd8d64bbdeba",
+      "sha256": "1a5afae06a4db91c975c9a9d78be5cc110ee4ea022ad57d55492e4550e936b2a"
+    }
+  }
+}
