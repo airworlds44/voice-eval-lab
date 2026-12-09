@@ -1,0 +1,25 @@
+{
+  "draws": 20000,
+  "interval": "exploratory 95% percentile, linear interpolation",
+  "metrics": {
+    "noise": {
+      "base_advantage": 0.008438818565400843,
+      "percentile_interval_95": [
+        -0.02036199095022625,
+        0.03755868544600939
+      ]
+    },
+    "quiet": {
+      "base_advantage": 0.002109704641350211,
+      "percentile_interval_95": [
+        -0.01960880619438345,
+        0.025171624713958805
+      ]
+    }
+  },
+  "readers": 40,
+  "resampling_unit": "reader with both models and conditions",
+  "seed": 20261208,
+  "source_sha256": "f1a34139d4f42682444186437f7e9f6c3aada9c494e0283a496048d6684e059e",
+  "weighting": "sum of edit gaps divided by sum of reference words in each draw"
+}

@@ -88,6 +88,21 @@ difference changes when any one reader is removed. It is a sensitivity check,
 not a confidence interval. This still tests read English and synthetic noise,
 not conversational speech or real rooms.
 
+A separate [reader-bootstrap report](speaker-uncertainty-report.json) draws
+20,000 samples of 40 readers with replacement. Each draw keeps the two models'
+edit counts together and divides their total edit gap by the sampled reference
+word count. The exploratory 95% percentile interval for Base.en's noisy WER
+advantage is **-2.04 to +3.76 percentage points** (point estimate +0.84).
+For quiet speech it is **-1.96 to +2.52 points** (point estimate +0.21).
+Both intervals span zero. This sample does not clearly distinguish the models
+on accuracy. The intervals describe resampling sensitivity for these readers,
+not uncertainty across corpora, noise types, or model versions.
+Replay without models or audio:
+
+```sh
+python speaker_uncertainty.py speaker-eval-report.json
+```
+
 ```sh
 curl -fL https://openslr.trmal.net/resources/12/test-clean.tar.gz -o inputs/test-clean.tar.gz
 python speaker_eval.py inputs/test-clean.tar.gz inputs/tiny.en-* inputs/base.en-* --output my-speaker-eval.json
